@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謝罪文ルーレット - AI/手動でそれっぽい謝罪文を自動生成</title>
+  <meta name="description" content="「誠に」「遺憾ながら」「善処します」などのパーツをランダムに組み合わせて、意味不明だけど何となくそれっぽい謝罪文を自動生成するジョークUIツール。深刻度選択やカスタマイズ機能も搭載。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>🙇 謝罪文ルーレット 🙇</h1>
+      <p class="subtitle">パーツを組み合わせて、意味不明だけどそれっぽい謝罪文を爆速生成！</p>
+    </header>
+
+    <!-- 深刻度レベル選択 -->
+    <div class="level-selector-container">
+      <div class="level-label" id="level-select-label">謝罪の深刻度（テイスト）</div>
+      <div class="level-buttons" role="group" aria-labelledby="level-select-label">
+        <button class="level-btn active" data-level="boya" id="btn-lvl-boya">ボヤ（軽）</button>
+        <button class="level-btn" data-level="enjo" id="btn-lvl-enjo">炎上（中）</button>
+        <button class="level-btn" data-level="sekimatsu" id="btn-lvl-sekimatsu">世紀末（重）</button>
+      </div>
+    </div>
+
+    <!-- サウンドON/OFFトグル -->
+    <div class="sound-toggle-container">
+      <button id="sound-toggle" class="sound-toggle-btn" aria-label="サウンド設定の切り替え">
+        🔊 <span class="sound-label">ON</span>
+      </button>
+    </div>
+
+    <!-- スロットコンテナ -->
+    <div class="slots-container" role="region" aria-label="謝罪文スロット">
+      <!-- 枕詞 -->
+      <div class="slot-box" id="slot-0">
+        <div class="slot-header">枕詞</div>
+        <div class="slot-strip" id="strip-0"></div>
+      </div>
+      <!-- 対象・事象 -->
+      <div class="slot-box" id="slot-1">
+        <div class="slot-header">対象・事象</div>
+        <div class="slot-strip" id="strip-1"></div>
+      </div>
+      <!-- つなぎ -->
+      <div class="slot-box" id="slot-2">
+        <div class="slot-header">つなぎ</div>
+        <div class="slot-strip" id="strip-2"></div>
+      </div>
+      <!-- 言い訳・対策 -->
+      <div class="slot-box" id="slot-3">
+        <div class="slot-header">言い訳・対策</div>
+        <div class="slot-strip" id="strip-3"></div>
+      </div>
+      <!-- 結び -->
+      <div class="slot-box" id="slot-4">
+        <div class="slot-header">結び</div>
+        <div class="slot-strip" id="strip-4"></div>
+      </div>
+    </div>
+
+    <!-- アクションエリア -->
+    <div class="actions-container">
+      <button class="btn btn-primary" id="spin-btn">
+        <span>🔄</span> 謝罪開始（ルーレットを回す）
+      </button>
+      <button class="btn btn-secondary" id="copy-btn" title="クリップボードにコピー">
+        <span>📋</span> コピー
+      </button>
+      <button class="btn btn-twitter" id="tweet-btn" title="X (Twitter) で共有する">
+        <span>𝕏</span> 共有
+      </button>
+    </div>
+
+    <!-- 生成結果表示エリア -->
+    <div class="result-container">
+      <div class="result-title">
+        <span>生成された謝罪文（直接編集可能）</span>
+      </div>
+      <textarea id="result-text" class="result-text-area" rows="3" aria-label="生成された謝罪文"></textarea>
+    </div>
+
+    <!-- パーツカスタマイズ（アコーディオン） -->
+    <div class="customize-accordion">
+      <div class="accordion-header" id="accordion-toggle" role="button" aria-expanded="false" aria-controls="accordion-body">
+        <span>⚙️ パーツのカスタマイズ</span>
+        <span class="accordion-icon">▼</span>
+      </div>
+      <div class="accordion-content" id="accordion-body" role="region" aria-labelledby="accordion-toggle">
+        <!-- スロットタブ -->
+        <div class="customize-tabs" id="cust-tabs" role="tablist"></div>
+
+        <!-- パーツ追加フォーム -->
+        <div class="part-add-form">
+          <input type="text" id="new-part-input" class="part-input" placeholder="新しいフレーズを入力（例: 誠心誠意）" aria-label="新しいフレーズを入力">
+          <button class="btn btn-add" id="add-part-btn">追加</button>
+        </div>
+
+        <!-- パーツ一覧 -->
+        <div class="parts-list" id="parts-list" role="list"></div>
+
+        <!-- 初期状態にリセット -->
+        <div class="reset-container">
+          <button class="btn btn-reset" id="reset-btn">設定を初期化</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
